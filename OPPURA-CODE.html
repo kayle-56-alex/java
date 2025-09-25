@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      .accordion {
+        max-width: 600px;
+        margin: 20px auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        overflow: hidden;
+      }
+
+      .accordion-item {
+        border-bottom: 1px solid #eaeaea;
+      }
+
+      .accordion-item:last-child {
+        border-bottom: none;
+      }
+
+      .accordion-header {
+        padding: 15px 20px;
+        background-color: #ffffff;
+        cursor: pointer;
+        font-weight: 600;
+        position: relative;
+        transition: background-color 0.3s ease;
+      }
+
+      .accordion-header:hover {
+        background-color: #f9f9f9;
+      }
+
+      .accordion-header::after {
+        content: "+";
+        position: absolute;
+        right: 20px;
+        font-size: 18px;
+        font-weight: 700;
+        transition: transform 0.3s ease;
+      }
+
+      .accordion-item.active .accordion-header::after {
+        content: "−";
+      }
+
+      .accordion-content {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background-color: #ffffff;
+      }
+
+      .accordion-item.active .accordion-header {
+        background-color: #f0f7ff;
+        color: #0066cc;
+      }
+
+      .accordion-item.active .accordion-content {
+        max-height: 81px;
+      }
+
+      .accordion-content p {
+        margin: 15px 0;
+      }
+
+      /* Button style */
+      #openAllBtn {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        background-color: #0066cc;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+      }
+
+      #openAllBtn:hover {
+        background-color: #004999;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">Section 1</div>
+        <div class="accordion-content">
+          <p>This is the content for section 1. It can contain any HTML elements.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Section 2</div>
+        <div class="accordion-content">
+          <p>This is the content for section 2. It can contain any HTML elements.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Section 3</div>
+        <div class="accordion-content">
+          <p>This is the content for section 3. It can contain any HTML elements.</p>
+        </div>
+      </div>
+    </div>
+
+    <button id="openAllBtn">Open All</button>
+
+    <script>
+      const headers = document.querySelectorAll('.accordion-header');
+      const openAllBtn = document.getElementById('openAllBtn');
+
+      headers.forEach(header => {
+        header.addEventListener('click', function() {
+          const item = this.parentElement;
+          item.classList.toggle('active');
+        });
+      });
+
+      openAllBtn.addEventListener('click', () => {
+        document.querySelectorAll('.accordion-item').forEach(item => {
+          item.classList.add('active');
+        });
+      });
+    </script>
+  </body>
+</html>
+
